@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>DMS EPC</title>
+<style>
+:root{--bg:#161616;--l1:#262626;--l2:#353535;--tx:#f4f4f4;--t2:#c6c6c6;--t3:#a8a8a8;--ac:#0f62fe;--epc:#78a9ff;--er:#fa4d56}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font-size:20px;line-height:28px;font-weight:600;margin:0 0 4px} h1 b{color:var(--epc);font-weight:600}
+.s{font-size:14px;line-height:20px;color:var(--t2);margin:0 0 16px}
+#gate{display:none;max-width:640px;margin:0 auto;padding:48px 24px}
+#film{display:none} .w{max-width:1680px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+@media(max-width:1000px){.w{grid-template-columns:minmax(0,1fr);padding:16px}}
+.lg{display:flex;flex-wrap:wrap;gap:0;margin:0 0 16px;border:1px solid #525252;width:max-content;max-width:100%}
+.lg button{height:40px;padding:0 16px;background:transparent;color:var(--t2);border:0;border-right:1px solid #525252;font:inherit;font-size:14px;cursor:pointer}
+.lg button:last-child{border-right:0} .lg button:hover{background:#333;color:var(--tx)} .lg button.on{background:var(--tx);color:#161616;font-weight:600}
+.pv{position:relative;background:#000} video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+#ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;font-size:16px;border:0;width:100%;font-family:inherit}
+#ov.act{font-size:20px;line-height:28px;font-weight:600;background:rgba(0,0,0,.72)} #ov.act::before{content:"";border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff;margin-right:16px}
+.bar{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:14px;line-height:20px;color:var(--t2)}
+.tl{flex:1;height:6px;background:var(--l2);position:relative;cursor:pointer} .tl i{position:absolute;left:0;top:0;bottom:0;background:var(--ac);width:0} .tl u{position:absolute;top:-3px;bottom:-3px;width:1px;background:#6f6f6f}
+.f{font-size:12px;line-height:16px;color:var(--t3);margin-top:12px} .h{font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px}
+.l{display:flex;flex-direction:column;gap:2px}
+.c{display:flex;gap:12px;align-items:baseline;text-align:left;background:var(--l1);color:var(--tx);border:0;border-left:3px solid transparent;padding:10px 14px;font:inherit;font-size:14px;line-height:20px;cursor:pointer}
+.c:hover{background:#333} .c.on{border-left-color:var(--ac);background:var(--l2)} .t{flex:none;width:44px;color:var(--t3);font-variant-numeric:tabular-nums}
+@media(max-width:480px){.lg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}.lg button{padding:0 2px;font-size:13px;white-space:nowrap}}
+@media(max-width:360px){.lg button{font-size:12px}}
+</style></head><body>
+<div id="gate">
+ <h1>DMS <b>EPC</b> · <span id="g1"></span></h1>
+ <p class="s" id="lead"></p>
+</div>
+<div id="film"><div class="w">
+ <div><div class="lg" id="lg" role="group" aria-label="Language"></div>
+  <h1>DMS <b>EPC</b> · <span id="h1"></span></h1>
+  <p class="s"><span>Haval Dargo 2024</span> · <span id="red"></span> <span id="until2"></span></p>
+  <div class="pv"><video id="v" controls playsinline controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback></video><button id="ov" type="button"></button></div>
+  <div class="bar"><span id="cur">0:00</span><div class="tl" id="tl"><i id="fill"></i></div><span id="tot"></span></div>
+  <p class="f" id="note"></p></div>
+ <div><p class="h" id="ch"></p><div class="l" id="list"></div></div>
+</div></div>
+<script>
+"use strict";
+const LANGS=[["ru", "Русский"], ["en", "English"], ["de", "Deutsch"], ["zh", "中文"], ["pl", "Polski"]],DATA={"ru": {"S": [0.0, 48.92, 108.51, 176.11, 222.14, 283.46, 351.83, 409.75, 450.95, 508.38], "T": 550.21, "chap": [[0, "Заставка"], [10.2, "Всё начинается со снимков"], [29.75, "Агент ведёт по делу"], [48.92, "Автомобиль по VIN"], [74.52, "Снимок привязан к строкам ведомости"], [93.58, "Модель по снимкам"], [108.51, "Каталог автомобилей: 614 марок, 6 337 моделей"], [151.54, "Схемы каталога производителя"], [176.11, "Строка, деталь и точка схемы: жёсткая связь"], [222.14, "Повреждения и модуль 360"], [265.78, "Опрокидывание: гипотезы скрытых повреждений"], [283.46, "Сценарий 1 · завышение цены"], [303.83, "Сценарий 2 · лишние детали, замена без доказательства"], [327.4, "Сценарий 3 · лишние работы"], [351.83, "Двадцать сторожей сметы и сговора"], [409.75, "Сценарий 4 · сговор: контроль руководителя"], [432.22, "Поставка деталей"], [450.95, "Заводские мануалы: все работы, включая скрытые"], [508.38, "Сценарий 5 · подмена детали: закрытие с радиометками"], [531.18, "Выпуск документа"]], "Z": [8408436, 15822964, 14991090, 4754029, 17094227, 19054896, 15967566, 9658512, 15491802, 8475619], "ui": {"pokaz": "показ", "h1": "как система ведёт страховое дело", "red": "вторая редакция · показ открыт до", "plashka": "Плашка «в разработке» в кадре: функция показана на примерных данных. Показ закрытый: запись и передача третьим лицам не разрешены.", "istek": "Срок показа истёк. Фильм больше недоступен.", "brauzer": "Этот браузер не подходит для показа. Откройте ссылку в Chrome, Edge, Safari или Firefox.", "smotret": "Смотреть фильм", "prodolzhit": "Продолжить просмотр", "zagruzka": "Загрузка фильма: {p} %", "chast": "Загрузка части {k} из {n}: {p} %", "oshibka": "Не удалось загрузить фильм. Нажмите, чтобы повторить", "glavy": "Главы · {n}", "zastavka": "Заставка", "loc": "ru-RU", "html": "ru"}}, "en": {"S": [0.0, 68.15, 137.09, 199.86, 257.75, 324.16, 378.22, 419.53, 475.55], "T": 515.88, "chap": [[0, "Intro"], [10.2, "It all starts with photos"], [28.65, "Agent guides case"], [46.28, "Vehicle by VIN"], [68.15, "Photo linked to item list entries"], [86.09, "Model from photos"], [99.99, "Car catalog: 614 makes, 6 337 models"], [137.09, "Maker's catalog diagrams"], [159.36, "Row, part, diagram point: fixed links"], [199.86, "Damage and module 360"], [240.86, "Rollover: hidden damage hypotheses"], [257.75, "Scenario 1 · inflated price"], [277.55, "Scenario 2 · extra parts, replacement without proof"], [301.28, "Scenario 3 · extra work"], [324.16, "Twenty quote and collusion checks"], [378.22, "Scenario 4 · collusion: manager oversight"], [400.3, "Parts supply"], [419.53, "Factory manuals: all jobs, even hidden ones"], [475.55, "Scenario 5 · part swap: closure with radio tags"], [497.34, "Document release"]], "Z": [12935781, 15458503, 7875238, 15387737, 16167041, 13395510, 8717833, 12932014, 7463730], "ui": {"pokaz": "show", "h1": "how the system handles a claim", "red": "second edition · viewing until", "plashka": "On-screen “In dev.” label: feature shown with sample data. Private viewing: recording and sharing with third parties prohibited.", "istek": "Viewing expired. Film no longer available.", "brauzer": "This browser can't play the film. Open the link in Chrome, Edge, Safari or Firefox.", "smotret": "Watch film", "prodolzhit": "Resume viewing", "zagruzka": "Loading film: {p} %", "chast": "Loading part {k} of {n}: {p} %", "oshibka": "Film failed to load. Click to retry", "glavy": "Ch. · {n}", "zastavka": "Intro", "loc": "en-GB", "html": "en"}}, "de": {"S": [0.0, 65.58, 131.75, 194.38, 249.75, 315.14, 367.67, 406.85, 458.52], "T": 497.04, "chap": [[0, "Vorspann"], [10.2, "Alles beginnt mit Fotos"], [27.21, "Agent führt im Fall"], [43.81, "Fahrzeug per VIN"], [65.58, "Foto mit Listenzeilen verknüpft"], [82.27, "Modell nach Fotos"], [95.7, "Autokatalog: 614 Marken, 6 337 Modelle"], [131.75, "Bildtafeln im Werkskatalog"], [153.68, "Zeile, Teil, Bildpunkt: fest verknüpft"], [194.38, "Schäden und Modul 360"], [234.32, "Überschlag: Hypothesen zu latenten Schäden"], [249.75, "Szenario 1 · Preis zu hoch"], [269.78, "Szenario 2 · überzählige Teile, Austausch ohne Beleg"], [292.11, "Szen. 3 · unnötige Arbeit"], [315.14, "Zwanzig KVA- und Kollusionschecks"], [367.67, "Szenario 4 · Kollusion: Leitung prüft"], [389.62, "Teilelieferung"], [406.85, "Werkshandbücher: alle Arbeiten, auch verdeckte"], [458.52, "Szenario 5 · Teil untergeschoben: Abschluss per RFID"], [480.47, "Dokumentfreigabe"]], "Z": [12909435, 15164691, 8129685, 15132831, 16382660, 13141403, 8453624, 12558015, 7118913], "ui": {"pokaz": "Schau", "h1": "wie das System den Fall führt", "red": "zweite Fassung · Freigabe bis", "plashka": "Hinweis „In Entw.“ im Bild: Funktion mit Beispieldaten. Geschlossene Vorführung: Mitschnitt und Weitergabe an Dritte verboten.", "istek": "Frist abgelaufen. Film nicht mehr abrufbar.", "brauzer": "Browser ungeeignet. Link in Chrome, Edge, Safari oder Firefox öffnen.", "smotret": "Film ansehen", "prodolzhit": "Weitersehen", "zagruzka": "Film lädt: {p} %", "chast": "Teil {k} von {n} lädt: {p} %", "oshibka": "Film lädt nicht. Zum Wiederholen klicken", "glavy": "Kap. · {n}", "zastavka": "Vorspann", "loc": "de-DE", "html": "de"}}, "zh": {"S": [0.0, 68.62, 136.32, 200.28, 256.23, 316.42, 387.99, 458.8], "T": 494.65, "chap": [[0, "片头"], [10.2, "一切从照片开始"], [28.05, "助手引导办案"], [46.65, "按VIN识车"], [68.62, "照片关联明细表行"], [85.92, "看图识车型"], [98.72, "汽车目录：614品牌，6 337车型"], [136.32, "原厂目录图解"], [159.19, "行、零件和图上点：固定关联"], [200.28, "损伤与360模块"], [240.53, "翻滚：隐蔽损伤假设"], [256.23, "情景 1 · 抬价"], [273.37, "情景 2 · 多报零件，无证据更换"], [295.15, "情景 3 · 多报工项"], [316.42, "二十项报价与串通监控"], [368.69, "情景 4 · 串通：主管监督"], [387.99, "零件供应"], [405.56, "原厂手册：全部工项，含隐蔽工项"], [458.8, "情景 5 · 零件调包：射频标签结案"], [478.08, "签发文书"]], "Z": [12294213, 14105555, 7382144, 13790460, 13581480, 15889504, 15400302, 6098559], "ui": {"pokaz": "放映", "h1": "系统如何办理保险案件", "red": "第二版 · 放映截至", "plashka": "画面中“开发中”表示该功能以示例数据演示。仅限内部放映：禁止录制或向第三方转发。", "istek": "放映已到期。影片不再可用。", "brauzer": "此浏览器无法放映。请用Chrome、Edge、Safari或Firefox打开链接。", "smotret": "观看影片", "prodolzhit": "继续观看", "zagruzka": "载入影片: {p} %", "chast": "加载第{k}部分/共{n}: {p} %", "oshibka": "影片加载失败。点击重试", "glavy": "章 · {n}", "zastavka": "片头", "loc": "zh-CN", "html": "zh-CN"}}, "pl": {"S": [0.0, 50.39, 108.82, 177.68, 225.95, 291.17, 340.49, 404.96, 469.6, 530.13], "T": 571.94, "chap": [[0, "Czołówka"], [10.2, "Zaczyna się od zdjęć"], [30.09, "Agent prowadzi spr."], [50.39, "Pojazd wg VIN"], [75.12, "Zdjęcie przypisane wierszom wykazu"], [94.12, "Model ze zdjęć"], [108.82, "Katalog aut: 614 marek, 6 337 modeli"], [151.05, "Schematy katalogu producenta"], [177.68, "Wiersz, część i punkt schematu: stała więź"], [225.95, "Szkody i moduł 360"], [272.74, "Dachowanie: hipotezy ukrytych uszkodzeń"], [291.17, "Scen. 1 · zawyżona cena"], [312.19, "Scenariusz 2 · zbędne części, wymiana bez dowodu"], [340.49, "Scen. 3 · zbędne prace"], [365.39, "Dwadzieścia kontroli wycen i zmów"], [425.88, "Scenariusz 4 · zmowa: nadzór kierownika"], [448.87, "Dostawa części"], [469.6, "Instrukcje fabryczne: ogół prac, też ukrytych"], [530.13, "Scenariusz 5 · podmiana części: zamknięcie z RFID"], [552.91, "Wydanie dok."]], "Z": [8360430, 14300937, 14217181, 4495302, 16834120, 12194064, 17053287, 14179050, 15132540, 8106966], "ui": {"pokaz": "pokaz", "h1": "jak system obsługuje szkodę", "red": "drugie wydanie · pokaz do", "plashka": "Etykieta „W oprac.” w kadrze: funkcja na przykładowych danych. Pokaz zamknięty: zakaz nagrywania i udostępniania osobom trzecim.", "istek": "Pokaz wygasł. Film jest już niedostępny.", "brauzer": "Ta przeglądarka nie obsługuje pokazu. Otwórz link w Chrome, Edge, Safari lub Firefox.", "smotret": "Obejrzyj film", "prodolzhit": "Wznów oglądanie", "zagruzka": "Ładowanie filmu: {p} %", "chast": "Ładowanie cz. {k} z {n}: {p} %", "oshibka": "Błąd ładowania filmu. Kliknij, by ponowić", "glavy": "Roz. · {n}", "zastavka": "Czołówka", "loc": "pl-PL", "html": "pl"}}},EXP=1797293522000;
+const $=id=>document.getElementById(id),enc=new TextEncoder();
+const mm=t=>{t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const pick=()=>{const q=new URLSearchParams(location.search).get('lang');if(q&&DATA[q])return q;for(const n of (navigator.languages||[navigator.language||''])){const c=String(n).slice(0,2).toLowerCase();if(DATA[c])return c}return 'ru'};
+let L=pick(),U=DATA[L].ui,S=DATA[L].S,T=DATA[L].T,CHAP=DATA[L].chap,Z=DATA[L].Z;
+const fmt=ms=>new Date(ms).toLocaleString(U.loc,{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+let CK=null;const KB='YWO4975xywpiSS+n2VHmsoPcPQ+/oE6ulOQGpKex3Tk=';
+let blobs={},pend={},prog={},onprog=null,seg=-1,want=0,first=true,gen=0;
+function part(k){const l=L,g=gen;
+  if(blobs[k])return Promise.resolve(blobs[k]);
+  if(!pend[k])pend[k]=(async()=>{const r=await fetch(l+'/p'+(k+1)+'.bin',{cache:'no-store'});if(!r.ok)throw new Error('gone');let b;
+    if(r.body&&r.body.getReader){const rd=r.body.getReader();b=new Uint8Array(DATA[l].Z[k]);let n=0;for(;;){const x=await rd.read();if(x.done)break;const c=x.value;
+        if(n+c.length>b.length){const nb=new Uint8Array(Math.max(b.length*2,n+c.length));nb.set(b.subarray(0,n));b=nb}
+        b.set(c,n);n+=c.length;if(g===gen){prog[k]=Math.min(1,n/DATA[l].Z[k]);if(onprog)onprog(k)}}
+      b=b.subarray(0,n)}else b=new Uint8Array(await r.arrayBuffer());
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode(l+'/p'+(k+1))},CK,b.subarray(12));
+    const u=URL.createObjectURL(new Blob([pt],{type:'video/mp4'}));if(g!==gen){URL.revokeObjectURL(u);throw new Error('stale')}blobs[k]=u;return u})().catch(e=>{if(g===gen)delete pend[k];throw e});
+  return pend[k]}
+function ended(){$('film').style.display='none';$('gate').style.display='block';$('g1').textContent=U.pokaz;$('lead').textContent=U.istek;try{$('v').removeAttribute('src');$('v').load()}catch(e){}}
+const v=$('v'),ov=$('ov'),tl=$('tl'),list=$('list');
+const say=(t,click)=>{ov.textContent=t;ov.style.display='flex';ov.onclick=click||null;ov.style.cursor=click?'pointer':'default';ov.classList.toggle('act',!!click)};
+const go=()=>{ov.style.display='none';v.play()};
+const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>say(v.currentTime<1&&seg===0?U.smotret:U.prodolzhit,go))};
+let B=[];
+function texts(){document.documentElement.lang=U.html;document.title='DMS EPC · '+U.pokaz;$('h1').textContent=U.h1;$('red').textContent=U.red;$('until2').textContent=fmt(EXP);$('note').textContent=U.plashka;
+  $('tot').textContent=mm(T);$('ch').textContent=U.glavy.replace('{n}',CHAP.length);
+  list.textContent='';[...tl.querySelectorAll('u')].forEach(u=>u.remove());
+  CHAP.forEach(c=>{const b=document.createElement('button');b.className='c';b.type='button';b.dataset.t=c[0];b.innerHTML='<span class="t">'+mm(c[0])+'</span><span class="n"></span>';b.lastChild.textContent=c[1];list.appendChild(b);
+    const u=document.createElement('u');u.style.left=(c[0]/T*100)+'%';tl.appendChild(u)});
+  B=[...list.children];B.forEach(b=>b.onclick=()=>seek(+b.dataset.t+0.05,true));
+  [...$('lg').children].forEach(b=>b.classList.toggle('on',b.dataset.l===L))}
+async function seek(t,run){if(Date.now()>=EXP)return ended();t=Math.max(0,Math.min(T-0.2,t));let k=0;S.forEach((s,i)=>{if(t>=s)k=i});const off=t-S[k],id=++want;
+  if(k!==seg){const lab=x=>(seg<0?U.zagruzka:U.chast.replace('{k}',k+1).replace('{n}',S.length)).replace('{p}',Math.round((x||0)*100));
+    if(!blobs[k]){say(lab(prog[k]));onprog=j=>{if(j===k&&id===want&&!blobs[k])say(lab(prog[k]))}}let u;try{u=await part(k)}catch(e){if(id!==want)return;onprog=null;say(U.oshibka,()=>seek(t,run));ov.classList.remove('act');return}
+    onprog=null;
+    if(id!==want)return;ov.style.display='none';seg=k;v.src=u;v.addEventListener('loadedmetadata',()=>{v.currentTime=off;if(run)play();else if(first){say(U.smotret,go)}first=false},{once:true});v.load();if(k+1<S.length)part(k+1).catch(()=>{})}
+  else{v.currentTime=off;if(run)play()}}
+function chapNow(){const g=seg<0?0:S[seg]+v.currentTime;let k=0;CHAP.forEach((c,i)=>{if(g>=c[0]-0.1)k=i});return k}
+function setLang(l){if(l===L)return;const k=chapNow(),run=!v.paused;v.pause();gen++;Object.values(blobs).forEach(u=>URL.revokeObjectURL(u));blobs={};pend={};prog={};seg=-1;onprog=null;
+  L=l;U=DATA[L].ui;S=DATA[L].S;T=DATA[L].T;CHAP=DATA[L].chap;Z=DATA[L].Z;
+  try{history.replaceState(null,'',location.pathname+'?lang='+L)}catch(e){}
+  texts();v.removeAttribute('src');v.load();seek((CHAP[Math.min(k,CHAP.length-1)]||[0])[0]+0.05,run)}
+tl.onclick=e=>{const r=tl.getBoundingClientRect();seek((e.clientX-r.left)/r.width*T,true)};
+v.addEventListener('ended',()=>{if(seg<S.length-1)seek(S[seg+1],true)});
+v.addEventListener('timeupdate',()=>{if(Date.now()>=EXP)return ended();if(seg<0)return;const g=S[seg]+v.currentTime;$('cur').textContent=mm(g);$('fill').style.width=(g/T*100)+'%';let k=0;B.forEach((b,i)=>{if(g>=+b.dataset.t-0.1)k=i});B.forEach((b,i)=>b.classList.toggle('on',i===k))});
+v.addEventListener('play',()=>{if(ov.classList.contains('act'))ov.style.display='none'});
+v.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());
+LANGS.forEach(([c,n])=>{const b=document.createElement('button');b.type='button';b.dataset.l=c;b.textContent=n;b.lang=c;b.onclick=()=>setLang(c);$('lg').appendChild(b)});
+(async()=>{
+  if(Date.now()>=EXP)return ended();
+  if(!window.crypto||!crypto.subtle){$('gate').style.display='block';$('g1').textContent=U.pokaz;$('lead').textContent=U.brauzer;return}
+  CK=await crypto.subtle.importKey('raw',Uint8Array.from(atob(KB),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  $('film').style.display='block';texts();seek(0,false);
+})();
+</script></body></html>
